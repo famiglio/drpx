@@ -4,7 +4,6 @@
   schedule: ['before 6am on monday'],
   labels: ['dependencies'],
   minimumReleaseAge: '3 days',
-  prCreation: 'not-pending',
   rangeStrategy: 'bump',
   semanticCommits: 'enabled',
   semanticCommitType: 'build',
