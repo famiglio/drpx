@@ -1,0 +1,104 @@
+name: Clean Up Template
+
+# Runs once in a repository created from famiglio/starter: it replaces the
+# starter name and links, and removes the template section of the README.
+# After that, the README has no template marker and the job does nothing.
+# GITHUB_TOKEN cannot change workflow files, so delete this file by hand.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  clean-up:
+    name: Clean up template
+    if: github.repository != 'famiglio/starter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check for the template marker
+        id: marker
+        run: |
+          if grep -q '<!-- template:start -->' README.md; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Replace the starter name and links
+        if: steps.marker.outputs.found == 'true'
+        env:
+          REPO: ${{ github.repository }}
+          NAME: ${{ github.event.repository.name }}
+          DESCRIPTION: ${{ github.event.repository.description }}
+        shell: python
+        run: |
+          import os
+          import re
+          from pathlib import Path
+
+          repo = os.environ["REPO"]
+          name = os.environ["NAME"]
+          description = os.environ.get("DESCRIPTION") or "Describe the project in one or two sentences."
+
+          def edit(path, *replacements):
+              file = Path(path)
+              if not file.exists():
+                  return
+              text = file.read_text(encoding="utf-8")
+              for old, new in replacements:
+                  text = text.replace(old, new)
+              file.write_text(text, encoding="utf-8")
+
+          for path in [
+              "CONTRIBUTING.md",
+              "SECURITY.md",
+              ".github/PULL_REQUEST_TEMPLATE.md",
+              ".github/ISSUE_TEMPLATE/config.yml",
+          ]:
+              edit(path, ("famiglio/starter", repo))
+
+          edit("CONTRIBUTING.md", ("# Contributing to starter", f"# Contributing to {name}"), ("cd starter", f"cd {name}"))
+          edit("SECURITY.md", ("[SECURITY] starter:", f"[SECURITY] {name}:"))
+
+          readme = Path("README.md")
+          text = readme.read_text(encoding="utf-8")
+          text = re.sub(r"\n<!-- template:start -->.*?<!-- template:end -->\n", "", text, flags=re.S)
+          lines = text.split("\n")
+          lines[0] = f"# {name}"
+          lines[2] = description
+          text = "\n".join(lines).replace("famiglio/starter", repo).replace("cd starter", f"cd {name}")
+          readme.write_text(text, encoding="utf-8")
+
+          # The rebuild guide explains how to rebuild famiglio/starter itself.
+          Path("docs/guides/rebuild-from-scratch.md").unlink(missing_ok=True)
+          index = Path("docs/README.md")
+          if index.exists():
+              text = index.read_text(encoding="utf-8")
+              text = re.sub(r"^- \[Rebuild the starter from scratch\]\(.*\n", "", text, flags=re.M)
+              # Drop the Guides section when no guide is left in it.
+              text = re.sub(r"\n## Guides\n\n[^\n#-][^\n]*\n(?=\n*(## |\Z))", "", text)
+              if "## Guides" not in text:
+                  text = text.replace(", the services connected to it, and guides for whole tasks.", ", and the services connected to it.")
+              index.write_text(text.rstrip("\n") + "\n", encoding="utf-8")
+
+      - name: Commit and push
+        if: steps.marker.outputs.found == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit -m "chore: clean up the template"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git" HEAD:main

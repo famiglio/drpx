@@ -1,0 +1,558 @@
+{
+  "skills": {
+    "audit-agent-plugin": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "078753ab11532f75151b45fe7b1f5f7898f4bba1943ad69de4b359877fc0ae70",
+      "skillPath": "skills/audit-agent-plugin/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "audit-repository": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "f912efdfa493f8876acba6a364b4f40ef6facdd062c3cc3184948678a2124aba",
+      "skillPath": "skills/audit-repository/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "bootstrap-monorepo-with-pnpm": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "0b54f5f94f4b7e460e2fa7edeb5494b1fe25f5724b3e1b52f686675676046f40",
+      "skillPath": "skills/bootstrap-monorepo-with-pnpm/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "bootstrap-node-project": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "eac5bacc788b7aa0a1d794cc77f50a01fd1997550c355cc033c0f13df779e629",
+      "skillPath": "skills/bootstrap-node-project/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "bootstrap-python-project": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "bffaa8d67e69f704c425b8b6125c87cee49d073562f7e27555d12c27891f301d",
+      "skillPath": "skills/bootstrap-python-project/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "bootstrap-repository": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "4d68d9a580e31c7bb37be7fb7fba5c0939aafa8ee9d64744195bcfa4b66fac2b",
+      "skillPath": "skills/bootstrap-repository/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "build-accessible-interface": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "e524adc87d4e720f6b31f895414b34a9b82619c4488c6fd486d6628b97799b51",
+      "skillPath": "skills/build-accessible-interface/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "commit-change": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "2657c0b178eb831e176bf4bdd76b6c3c83c7b0ca9bd6cb2bc7fa92d04e8b2c53",
+      "skillPath": "skills/commit-change/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-branch-ruleset": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "245ade385b8c1871c1a085be2318b37caa357ad04812637c7997da1f9d65748d",
+      "skillPath": "skills/configure-branch-ruleset/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-coderabbit": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "0af839a2bd7de51c23c5ef7dd6616cd6bd11f4a435d9c4b1129d4d39ebda477e",
+      "skillPath": "skills/configure-coderabbit/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-commitlint": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "6fe1abfa693c5f5a5156ce3e1bda320d03fb0a0737a7b4b4f3e5b05120c6c325",
+      "skillPath": "skills/configure-commitlint/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-cspell": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "963ae897464d4f66108cfeb35c66b19aa0d6696352c8f6d69d3326e4d67139e4",
+      "skillPath": "skills/configure-cspell/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-czg": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "1f80ccd5be15fe6d4cdfdd43ad0260795e0be1aa9ad9d482e7438dabd6b3dbd6",
+      "skillPath": "skills/configure-czg/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-editorconfig": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "6c9d84dc2459f1bd0e83dc9cc760c13f70762fc8fb7b8157d5a93213b4e05ea9",
+      "skillPath": "skills/configure-editorconfig/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-eslint": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "91a26b66a481130b179af1665b4e1e01820cb0ee3e131907310b0020db6714b8",
+      "skillPath": "skills/configure-eslint/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-git": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "7f830a1cfb184f7a60d7f67fb93af59cfe479e2d8219fde7a3edf66984c7b709",
+      "skillPath": "skills/configure-git/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-lefthook": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "46d284cc436a723136f34c2824765b8dd6a8efbcfdc072b5a2426839f9dddd6c",
+      "skillPath": "skills/configure-lefthook/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-prettier": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "aca78407f93b21ea42354c6bb5d83a9a1a7e08ceb8a1ba5f13c4ef3f192c0b76",
+      "skillPath": "skills/configure-prettier/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-renovate": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "e1ff02a5776067606c516111c24ab869026c922075f5055cac344048eaca3678",
+      "skillPath": "skills/configure-renovate/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-ruff": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "89762abbe6e8406e12b5e3955741d367fd152f5fde7940fffcfc07602a548ea9",
+      "skillPath": "skills/configure-ruff/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-turborepo": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "999eb35ec2c4584cc15da2de38b48cbd660749a42632733180c9f6d71e402935",
+      "skillPath": "skills/configure-turborepo/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-twelve-factor-app": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "0d8c78f7904cf31d7935e3b72bc78ee3d4e863c12f5917205977f8c191223dce",
+      "skillPath": "skills/configure-twelve-factor-app/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-typescript": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "60e2fb8e87086bd644962d5c4bacf1ca9d14b854e6933a68f31735e1611a7cb1",
+      "skillPath": "skills/configure-typescript/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-uv": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "c7df387d33d574c207c7b4057c64eb653cec4b227fa638a2d0f55371ea64c1ab",
+      "skillPath": "skills/configure-uv/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "configure-vscode": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "fb695f22d26651287ba536071d3cee1d98dac7584624a997615edbaebf72c3f0",
+      "skillPath": "skills/configure-vscode/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "create-agent-rule": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "eb83fcb5282aa52f3864829b476db755cd2be9f9ece443566521f41f0d0d1c09",
+      "skillPath": "skills/create-agent-rule/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "create-agent-skill": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "aec9433cc98c543eb3eb654a7c2dd187585204bfcd99eddb52281a541251735c",
+      "skillPath": "skills/create-agent-skill/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "create-agents-md": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "0aca4e4dd185e9d5e33d856bff0a48bc0be0b32ba42146e10d0fabb0a1486faf",
+      "skillPath": "skills/create-agents-md/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "create-dockerfile": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "9ec30fa060b376bac0b15aeee405fcbf39f713d8488da202716cd6c9646bff0b",
+      "skillPath": "skills/create-dockerfile/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "create-gitattributes": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "90198b84701bb1cbfb66c44676055aab198beed5076065754fd24e8afc84e394",
+      "skillPath": "skills/create-gitattributes/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "create-github-workflow": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "c216b3c20b07da0e0a6233d042b3cbee9297dbac43d7be1dc37a16ac77eef1cb",
+      "skillPath": "skills/create-github-workflow/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "create-gitignore": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "61bd3a038a50da61b9807f0b45dbca1691e632f0bd8c36e9d2ebe0a0b9382d5f",
+      "skillPath": "skills/create-gitignore/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "create-standard": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "5966de218f61330055f194cbb50d3cd73ca91f728c9d2d6ab4a5365affd5d42d",
+      "skillPath": "skills/create-standard/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "encrypt-env-file": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "ca0882d421b3dab573659d54880e5fce17ee1d77f3b1e6ddc35e4c07df6b1cb3",
+      "skillPath": "skills/encrypt-env-file/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "handle-api-error": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "42c310395db0a4caf0780bd6fc4deeaa86c5bda2345416f70ae84a17349ee2e8",
+      "skillPath": "skills/handle-api-error/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "handle-typescript-error": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "3c3c2493dc179a951627627550860042b9da9fd86a7234c0d4736b2848432d2c",
+      "skillPath": "skills/handle-typescript-error/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "manage-secrets": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "9f9a7f7cfa94b94d09c2c8b8c79bb840b1a41a7a19d35a2d244416277480d196",
+      "skillPath": "skills/manage-secrets/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "managing-dependencies-with-pnpm": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "a1ab7e425c7a93aa0aaaf15499bc7ad2eb040514fa3958531a281857be04df84",
+      "skillPath": "skills/managing-dependencies-with-pnpm/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "managing-python-dependencies-with-pnpm": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "e1cb041589fef8428f1cce689e98d4875c25e29bafeb0a38c60cfa418a859541",
+      "skillPath": "skills/managing-python-dependencies-with-pnpm/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "naming-files": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "1752fa1da59e1960463d3901ce044bcc4c77a2ec3a241d012c6e38a16d47c105",
+      "skillPath": "skills/naming-files/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "naming-github-workflows": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "b03df133bb6f4b155f8c292256cbcc653dd3b3f41c60e7fb55b7c013e8a82a83",
+      "skillPath": "skills/naming-github-workflows/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "naming-scripts": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "2b4574c2cac8a471e01858c4ee00b94c9704acdec1826edb9ff578e21dc05197",
+      "skillPath": "skills/naming-scripts/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "plan-work-in-issues": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "6c87ae11b470042e92370b733c1f728eaadf03e74fa9d517bfa2d0f13bfb877a",
+      "skillPath": "skills/plan-work-in-issues/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "publish-to-jsr": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "a403a78677156fdaa12ea68d863e9253e183b24097cd4ac76377bba3022b0e56",
+      "skillPath": "skills/publish-to-jsr/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "publish-to-npm": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "0d8f5e902af819488023be9c4043738f91771238aa84dc7560abf27d4c835506",
+      "skillPath": "skills/publish-to-npm/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "publish-to-pypi": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "986097247500f8809ce775b0caf3ee08f6c5b25388e0dfc63da59c74fdb67c63",
+      "skillPath": "skills/publish-to-pypi/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "review-pull-request": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "386dcd06aae327b604e564250671f256e236c0b6733958c1e91756e126c927f8",
+      "skillPath": "skills/review-pull-request/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "review-with-coderabbit": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "012b8fd7d5c5377a6731600aa962d47e760fe8c2d7dd05432f6ae26d4a96da48",
+      "skillPath": "skills/review-with-coderabbit/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "run-quality-checks": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "73762eda7d6312a652e65bf4517ad663cb90291893b1e029d61dad24c7f27e6f",
+      "skillPath": "skills/run-quality-checks/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "secure-dependencies": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "ca1135a968f6b1562ba773fd5ad07c902d3ab153dc508ef51267841b7fddb8c4",
+      "skillPath": "skills/secure-dependencies/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "secure-github-actions": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "7d5f1b16023461cf8aad98ad9b02b9e16f118ac4d2f1354192d9e855ad137682",
+      "skillPath": "skills/secure-github-actions/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "set-up-github-copilot": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "d082cd6cf1763296848e7dc25a21f250d3ccb722ba3a82c047ae878c55ff2a0b",
+      "skillPath": "skills/set-up-github-copilot/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "set-up-standards": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "2243484da1f6eec8ac3d482f947b0a10b5ae5af6165758bef7928b7abc74bfeb",
+      "skillPath": "skills/set-up-standards/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "spellbook-commitlint-config": {
+      "commit": "6f3af54aa707fb80dc1c83dbdfd5992b3465eacf",
+      "computedHash": "f631ad3275e05c6c033775fe3dfd3f1e9b81eb8271d7ed77edf4e345f7b07cea",
+      "skillPath": "skills/spellbook-commitlint-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-cspell-config": {
+      "commit": "6f3af54aa707fb80dc1c83dbdfd5992b3465eacf",
+      "computedHash": "073efb8db60d5152a18d66461982c7bb4c8a247dfdbb4f0d0a18e3ff6014a910",
+      "skillPath": "skills/spellbook-cspell-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-cz-config": {
+      "commit": "6f3af54aa707fb80dc1c83dbdfd5992b3465eacf",
+      "computedHash": "9c2bdb267263022061083302ed7a61343c9a8f287a6e714d82986e49c5305d48",
+      "skillPath": "skills/spellbook-cz-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-editorconfig": {
+      "commit": "6f3af54aa707fb80dc1c83dbdfd5992b3465eacf",
+      "computedHash": "17117bf92e0438ea8977c6d38dbb2921dd9eea7df82349c21b454733a0c81b9a",
+      "skillPath": "skills/spellbook-editorconfig/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-eslint-plugin": {
+      "commit": "6f3af54aa707fb80dc1c83dbdfd5992b3465eacf",
+      "computedHash": "ecebbe7c02d885353b04bd147da6bef585bca071e4470cb255287808a9b57840",
+      "skillPath": "skills/spellbook-eslint-plugin/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-prettier-config": {
+      "commit": "6f3af54aa707fb80dc1c83dbdfd5992b3465eacf",
+      "computedHash": "db45b0644885c05dd1b65ae8d521bd20f7bce9c29f9372e93e26cda45fea03f2",
+      "skillPath": "skills/spellbook-prettier-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-setup": {
+      "commit": "6f3af54aa707fb80dc1c83dbdfd5992b3465eacf",
+      "computedHash": "9b6b811b3bb0a95dfc9e2bfa569720d8fc70c0f2617bab5c5d9e786e6e9d8df4",
+      "skillPath": "skills/spellbook-setup/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-shared-spells": {
+      "commit": "6f3af54aa707fb80dc1c83dbdfd5992b3465eacf",
+      "computedHash": "501d2680a2233f4917df477bd16ca8abdd7cdef8a779f1ee484225b35391d771",
+      "skillPath": "skills/spellbook-shared-spells/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-typescript-config": {
+      "commit": "6f3af54aa707fb80dc1c83dbdfd5992b3465eacf",
+      "computedHash": "17021bc4ac5873f8d91018d30d9fe4afbbbeda45b29e28e87714e3aa2d46d4f7",
+      "skillPath": "skills/spellbook-typescript-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-vscode-config": {
+      "commit": "6f3af54aa707fb80dc1c83dbdfd5992b3465eacf",
+      "computedHash": "191fbf0e03a8cdae54eff909eb774635974e933a2cc4eac1cb1d78d7d89c95ba",
+      "skillPath": "skills/spellbook-vscode-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "test-with-playwright": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "f3f67b67efc60414c66ea2b9f8527023aac699c18ba2c2a8b52e6d5572ab400f",
+      "skillPath": "skills/test-with-playwright/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "test-with-pytest": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "30be8448a67859b91ce3d5fdd429b15fa6c9dc5a4874dda4db27cca0c3093bfd",
+      "skillPath": "skills/test-with-pytest/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "test-with-vitest": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "d357b9f2780190ef55be818c0496ed6459ce88c627c2870faf58b5df65108a18",
+      "skillPath": "skills/test-with-vitest/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "update-dependencies": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "e09e9cf6598431558183c0154c9f27a81c8d464adada776038c18a4dd953fed4",
+      "skillPath": "skills/update-dependencies/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "use-dot-config": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "fc9143c7cf50dca285f7bc9d6394e61956acce8b11a6481e04e0bb492ff5f8e2",
+      "skillPath": "skills/use-dot-config/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "validate-input": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "f4583a328fbf573a862ad8a08c7209f0e78e75ab00d649d1d8d2e4f588a7d103",
+      "skillPath": "skills/validate-input/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "version-release": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "bd95b719818691bcacc26f81e4bc3a12e258198f4725a0ec7b6f0121fa5db1e2",
+      "skillPath": "skills/version-release/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "version-with-changesets": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "61b41aab73b88b2f12cf33b580a2e994c1f5e9b88ff90f1e4948e3688e50ec03",
+      "skillPath": "skills/version-with-changesets/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "version-with-commitizen": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "5ca8b08a6d38bdfba2f6fdd13b2386efeb4cc4ce5cb35bf150036745cf27fcac",
+      "skillPath": "skills/version-with-commitizen/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "write-adr": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "50efa4d8d9fa940a902ea80b95648c8a9b57091fcee7169a6f88b75a2b0e3b99",
+      "skillPath": "skills/write-adr/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "write-docs": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "f1e89f7907af2f020b60f89970a54dee5b1739c86f7bc2a30906f920c14b11fa",
+      "skillPath": "skills/write-docs/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "write-jsdoc": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "c5fbe534e79ee1206840ae10f89c56d3c56764233d03824e1839b4544b4d8c77",
+      "skillPath": "skills/write-jsdoc/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "write-structured-logs": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "4efe7a88bbae2f7d1117d55c80f4ded5a5d39117a83e3d06af8b06fe18b4ad59",
+      "skillPath": "skills/write-structured-logs/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "writing-commit-messages": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "28bd95faaa7d9616dbce80d77db8be017c09e967e0842420054fd63c6005b574",
+      "skillPath": "skills/writing-commit-messages/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "writing-file-headers": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "d129ab318ea7e4e48744b41eb2fd494127c8b63aab9d46660c9a4a8b6109cd0f",
+      "skillPath": "skills/writing-file-headers/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    },
+    "writing-typescript-modules": {
+      "commit": "8dec6ed8cd005ec0844b45f8a54af1666caf060e",
+      "computedHash": "c8886515e6414314aaab0e82046541d6e66fe13b9b53cb9ddd1af877b12011e1",
+      "skillPath": "skills/writing-typescript-modules/SKILL.md",
+      "source": "famiglio/rede",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

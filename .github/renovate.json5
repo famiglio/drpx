@@ -1,0 +1,38 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+  schedule: ['before 6am on monday'],
+  labels: ['dependencies'],
+  minimumReleaseAge: '3 days',
+  prCreation: 'not-pending',
+  rangeStrategy: 'bump',
+  semanticCommits: 'enabled',
+  semanticCommitType: 'build',
+  semanticCommitScope: null,
+  commitMessageTopic: '{{depName}}',
+  packageRules: [
+    {
+      description: 'Use the build type without the deps scope, which Commitlint rejects.',
+      matchPackageNames: ['*'],
+      semanticCommitType: 'build',
+      semanticCommitScope: null,
+    },
+    {
+      description: 'Use the ci type for GitHub Actions updates.',
+      matchManagers: ['github-actions'],
+      semanticCommitType: 'ci',
+    },
+    {
+      description: 'Group the npm updates that do not break the API.',
+      matchManagers: ['npm'],
+      matchUpdateTypes: ['minor', 'patch'],
+      groupName: 'npm non-major dependencies',
+    },
+    {
+      description: 'Group the GitHub Actions updates and digest pins.',
+      matchManagers: ['github-actions'],
+      matchUpdateTypes: ['minor', 'patch', 'digest', 'pinDigest'],
+      groupName: 'GitHub Actions',
+    },
+  ],
+}
