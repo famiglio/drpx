@@ -33,7 +33,7 @@ gh label create blocked --force \
 # GitHub answers 403 to the ruleset API on a private repository of a free
 # plan. Warn, and keep the other settings, instead of stopping halfway.
 if ! ruleset_id="$(gh api "repos/${repo}/rulesets" --jq 'map(select(.name == "Protect the default branch")) | .[0].id // empty' 2>&1)"; then
-  if grep -q 'Upgrade to GitHub Pro' <<<"${ruleset_id}"; then
+  if grep -q 'Upgrade to GitHub Pro' <<< "${ruleset_id}"; then
     printf 'Skipped the ruleset: the plan of %s does not allow rulesets on a private repository.\n' "${repo}" >&2
     printf 'Make the repository public, or upgrade the plan, then run this script again.\n' >&2
     printf 'Done, without the ruleset.\n'

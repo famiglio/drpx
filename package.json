@@ -43,6 +43,28 @@
     "dist",
     "!dist/*.tsbuildinfo"
   ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "format:check": "prettier --ignore-unknown --check .",
+    "format:fix": "prettier --ignore-unknown --write .",
+    "lint:check": "pnpm run lint:eslint && pnpm run format:check && pnpm run lint:spelling && pnpm run lint:types",
+    "lint:eslint": "eslint --no-warn-ignored .",
+    "lint:fix": "eslint --no-warn-ignored --fix . && pnpm run format:fix",
+    "lint:spelling": "cspell --no-progress --no-summary --validate-directives --show-suggestions .",
+    "lint:types": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@famiglio/cspell-config": "^2.0.0",
+    "@famiglio/eslint-plugin": "^2.0.0",
+    "@famiglio/prettier-config": "^2.0.0",
+    "@famiglio/typescript-config": "^2.0.0",
+    "@types/node": "^26.6.11",
+    "@typescript/native": "npm:typescript@7.1.0-beta",
+    "cspell": "^10.7.0",
+    "eslint": "^10.16.0",
+    "prettier": "3.10.1",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
   "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=26"

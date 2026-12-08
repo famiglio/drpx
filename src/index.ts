@@ -4,5 +4,7 @@
  * @module
  */
 
-/** The name of the package. */
+/**
+The name of the package.
+*/
 export const name: string = '@famiglio/drpx';
