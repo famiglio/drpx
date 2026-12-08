@@ -53,11 +53,14 @@
     "lint:fix": "eslint --no-warn-ignored --fix . && pnpm run format:fix",
     "lint:spelling": "cspell --no-progress --no-summary --validate-directives --show-suggestions .",
     "lint:types": "tsc -p tsconfig.json && tsc -p tests",
+    "prepack": "pnpm run build",
     "prepare": "lefthook install",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@famiglio/commitlint-config": "^2.0.0",
