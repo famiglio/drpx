@@ -10,6 +10,10 @@ The documentation of this repository, for the people and the coding agents who w
 - [Rules](./rules/README.md): The rede rules that agents follow in this project.
 - [Standards](./standards/README.md): The rede standards that this project follows.
 
+## Architecture decisions
+
+- [Decisions](./adr/): the hard-to-reverse choices of this project, as numbered MADR files.
+
 ## Integrations
 
 The services connected to the repository as GitHub apps, with their configuration and their command-line tools.

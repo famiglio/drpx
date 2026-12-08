@@ -1,0 +1,10 @@
+# mvdan-sh is deprecated, but @eslint/shell, of @famiglio/eslint-plugin, needs it.
+allowedDeprecatedVersions:
+  mvdan-sh: 0.10.1
+
+allowBuilds:
+  lefthook: true
+
+publicHoistPattern:
+  - '*prettier-plugin-*'
+  - '@prettier/plugin-*'
