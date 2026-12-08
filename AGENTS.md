@@ -12,19 +12,21 @@ Read this file at the start of every session. It is the entry point for every co
 
 Use Node.js 26 (`.nvmrc`) and pnpm 12 (`packageManager`).
 
-| Command              | What it does                                         |
-| -------------------- | ---------------------------------------------------- |
-| `pnpm install`       | Installs the dependencies and the Git hooks          |
-| `pnpm lint:fix`      | Fixes ESLint problems, then formats the files        |
-| `pnpm lint:check`    | Runs ESLint, Prettier, CSpell, and `tsc`, read-only  |
-| `pnpm test`          | Runs the Vitest tests once                           |
-| `pnpm test:coverage` | Runs the tests with a coverage report                |
-| `pnpm build`         | Compiles `src/` to `dist/`                           |
-| `pnpm commit`        | Writes a Conventional Commits message with czg       |
+| Command                | What it does                                                     |
+| ---------------------- | ---------------------------------------------------------------- |
+| `pnpm install`         | Installs the dependencies and the Git hooks                      |
+| `pnpm lint:fix`        | Fixes ESLint problems, then formats the files                    |
+| `pnpm lint:check`      | Runs ESLint, Prettier, CSpell, and `tsc`, read-only              |
+| `pnpm test`            | Runs the Vitest tests once                                       |
+| `pnpm test:coverage`   | Runs the tests with a coverage report                            |
+| `pnpm build`           | Compiles `src/` to `dist/`                                       |
+| `pnpm commit`          | Writes a Conventional Commits message with czg                   |
+| `pnpm release:prepare` | Opens the release pull request from the changesets (maintainers) |
+| `pnpm release:tag`     | Tags the merged release, which stages it on npm (maintainers)    |
 
 Run `pnpm lint:fix`, then `pnpm lint:check` and `pnpm test`, before every commit.
 
-Add a changeset in `.changeset/` when a change matters to the people who use the package.
+Add a changeset in `.changeset/` when a change matters to the people who use the package. Never run the release scripts unless a maintainer asks: the README explains the release.
 
 When you add a CI job that runs on every pull request, add its `name` to `required_status_checks` in `.github/rulesets/protect-default-branch.json`, and ask a person with admin access to run `scripts/apply-repository-settings.sh`.
 
