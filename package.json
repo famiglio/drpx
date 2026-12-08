@@ -1,0 +1,53 @@
+{
+  "name": "@famiglio/drpx",
+  "version": "2.0.0",
+  "description": "Automated release and publish CLI for single packages and monorepos",
+  "keywords": [
+    "release",
+    "publish",
+    "npm",
+    "npmjs",
+    "jsr",
+    "semver",
+    "changelog",
+    "monorepo",
+    "cli",
+    "drpx"
+  ],
+  "homepage": "https://github.com/famiglio/drpx#readme",
+  "bugs": {
+    "url": "https://github.com/famiglio/drpx/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/drpx.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/*.tsbuildinfo"
+  ],
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
