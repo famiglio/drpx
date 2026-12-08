@@ -1,5 +1,6 @@
 amannn
 drpx
 jscoverage
+pkgs
 rhysd
 wscript

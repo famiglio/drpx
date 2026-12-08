@@ -605,8 +605,10 @@ Every pull request that changes the package for its users adds a changeset in [`
 
 1. Run `pnpm release:prepare`. It runs `changeset version` on `chore/release-<version>`, which bumps the version, writes `CHANGELOG.md`, and deletes the changesets. Then it runs the checks, and opens the pull request `chore(release): <version>`. Merge it when its checks pass.
 2. Run `git pull`, then `pnpm release:tag` on `main`. It checks that the last commit is the merged release, and that the version is not tagged or on npm yet, then pushes the tag `v<version>`.
-3. The tag starts [`publish-npm.yml`](.github/workflows/publish-npm.yml). Approve its run in the `npm` environment on GitHub. It checks that the tag matches the version, runs the tests, builds the package, and stages it on npm with provenance. A prerelease, such as `2.1.0-beta.1`, gets the `next` dist-tag.
-4. Approve the staged version on npmjs.com, or with `npm stage list @famiglio/drpx` and `npm stage approve <stage-id>`. The npm trusted publisher of this repository can only stage: nothing is public before this step.
+3. The tag starts two workflows. Approve each in its environment on GitHub. Both check that the tag matches the version and run the tests, and a prerelease, such as `2.1.0-beta.1`, gets the `next` dist-tag:
+   - [`publish-npm.yml`](.github/workflows/publish-npm.yml), in the `npm` environment, builds the package and stages it on npmjs.com with provenance.
+   - [`publish-github-packages.yml`](.github/workflows/publish-github-packages.yml), in the `github-packages` environment, builds the package and publishes it to [GitHub Packages](https://github.com/famiglio/drpx/pkgs/npm/drpx).
+4. Approve the staged version on npmjs.com, or with `npm stage list @famiglio/drpx` and `npm stage approve <stage-id>`. The npm trusted publisher of this repository can only stage: nothing is public on npmjs.com before this step.
 
 Add `--dry-run` to either script to see what it would do, without changing anything.
 

@@ -41,7 +41,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "drpx": "./dist/cli.js"
+    "drpx": "dist/cli.js"
   },
   "files": [
     "dist",
