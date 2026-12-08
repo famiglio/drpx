@@ -8,3 +8,14 @@ allowBuilds:
 publicHoistPattern:
   - '*prettier-plugin-*'
   - '@prettier/plugin-*'
+
+# Famiglio's own packages, released on 2026-12-07, younger than the one-day
+# minimumReleaseAge. Remove these entries once they are older than a day.
+minimumReleaseAgeExclude:
+  - '@famiglio/commitlint-config@3.0.0'
+  - '@famiglio/cspell-config@3.0.0'
+  - '@famiglio/cz-config@3.0.0'
+  - '@famiglio/eslint-plugin@3.0.0'
+  - '@famiglio/prettier-config@3.0.0'
+  - '@famiglio/shared-spells@3.0.0'
+  - '@famiglio/typescript-config@3.0.0'
