@@ -33,7 +33,10 @@ git fetch --quiet origin main
 
 # The plan of the pending changesets, as JSON.
 status_file="$(mktemp)"
-trap "rm -f '${status_file}'" EXIT
+remove_status_file() {
+  rm -f "${status_file}"
+}
+trap remove_status_file EXIT
 if ! pnpm exec changeset status --output "${status_file}" > /dev/null 2>&1; then
   fail 'no changeset is waiting in .changeset/: there is nothing to release.'
 fi
