@@ -43,6 +43,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
+          # A release never restores a cache that another run could have poisoned.
+          package-manager-cache: false
 
       - name: Check that the tag matches the version
         id: version
