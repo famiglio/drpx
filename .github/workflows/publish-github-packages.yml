@@ -70,7 +70,8 @@ jobs:
         run: pnpm test
 
       # prepack builds the package. npm reads the token from the environment:
-      # the .npmrc holds only its name.
+      # the .npmrc holds only its name. GitHub Packages has no trusted
+      # publishing: the GITHUB_TOKEN is short-lived and scoped to this repository.
       - name: Publish
         env:
           DIST_TAG: ${{ steps.version.outputs.dist-tag }}
@@ -81,4 +82,4 @@ jobs:
             '@famiglio:registry=https://npm.pkg.github.com' \
             "//npm.pkg.github.com/:_authToken=\${NODE_AUTH_TOKEN}" > "${npmrc}"
           npm publish --userconfig "${npmrc}" --registry https://npm.pkg.github.com \
-            --tag "${DIST_TAG}"
+            --tag "${DIST_TAG}" # zizmor: ignore[use-trusted-publishing]
