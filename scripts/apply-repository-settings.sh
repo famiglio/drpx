@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Apply the GitHub settings that a template does not copy: merge options,
-# labels, the npm environment, and the ruleset that protects the default branch.
+# labels, the release environments, and the ruleset that protects the default branch.
 # Needs the GitHub CLI, signed in with admin access to the repository.
 set -euo pipefail
 
@@ -30,11 +30,14 @@ gh label create dependencies --force \
 gh label create blocked --force \
   --color b60205 --description 'Waits for a decision or another change'
 
-# The npm trusted publisher of the package names this environment. Only v*
-# tags deploy to it, and the person who runs this script approves each run.
-printf 'Creating the npm environment\n'
+# The release environments: only v* tags deploy to them, and the person who
+# runs this script approves each run. Tags are not protected by the ruleset,
+# so the approval keeps anyone with write access from publishing with a tag.
 reviewer_id="$(gh api user --jq .id)"
-gh api --method PUT "repos/${repo}/environments/npm" --silent --input - << EOF
+create_release_environment() {
+  local name="$1"
+  printf 'Creating the %s environment\n' "${name}"
+  gh api --method PUT "repos/${repo}/environments/${name}" --silent --input - << EOF
 {
   "prevent_self_review": false,
   "reviewers": [{ "type": "User", "id": ${reviewer_id} }],
@@ -44,12 +47,17 @@ gh api --method PUT "repos/${repo}/environments/npm" --silent --input - << EOF
   }
 }
 EOF
-tag_policy_id="$(gh api "repos/${repo}/environments/npm/deployment-branch-policies" \
-  --jq '.branch_policies[] | select(.type == "tag" and .name == "v*") | .id')"
-if [[ -z "${tag_policy_id}" ]]; then
-  gh api --method POST "repos/${repo}/environments/npm/deployment-branch-policies" --silent \
-    -f name='v*' -f type=tag
-fi
+  local tag_policy_id
+  tag_policy_id="$(gh api "repos/${repo}/environments/${name}/deployment-branch-policies" \
+    --jq '.branch_policies[] | select(.type == "tag" and .name == "v*") | .id')"
+  if [[ -z "${tag_policy_id}" ]]; then
+    gh api --method POST "repos/${repo}/environments/${name}/deployment-branch-policies" --silent \
+      -f name='v*' -f type=tag
+  fi
+}
+# The npm trusted publisher of the package names the npm environment.
+create_release_environment npm
+create_release_environment github-packages
 
 # GitHub answers 403 to the ruleset API on a private repository of a free
 # plan. Warn, and keep the other settings, instead of stopping halfway.

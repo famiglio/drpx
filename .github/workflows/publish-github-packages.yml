@@ -1,0 +1,86 @@
+name: Publish GitHub Packages
+
+# Publishes the release of a v* tag to the npm registry of GitHub Packages,
+# https://npm.pkg.github.com, after a maintainer approves the run in the
+# github-packages environment. npmjs.com gets the same tag from publish-npm.yml.
+
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # Git hooks are not needed in CI.
+  LEFTHOOK: 0
+
+jobs:
+  publish:
+    name: Publish to GitHub Packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-packages
+      url: https://github.com/${{ github.repository }}/pkgs/npm/drpx
+    permissions:
+      contents: read
+      # Publish the package with the GITHUB_TOKEN.
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The pnpm version comes from packageManager in package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          # A release never restores a cache that another run could have poisoned.
+          package-manager-cache: false
+
+      - name: Check that the tag matches the version
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [[ "${TAG}" != "v${version}" ]]; then
+            printf 'The tag %s does not match the version %s in package.json.\n' "${TAG}" "${version}" >&2
+            exit 1
+          fi
+          # A prerelease, such as 2.1.0-beta.1, goes to next, never to latest.
+          if [[ "${version}" == *-* ]]; then
+            echo 'dist-tag=next' >> "${GITHUB_OUTPUT}"
+          else
+            echo 'dist-tag=latest' >> "${GITHUB_OUTPUT}"
+          fi
+
+      # Install from npmjs.com, before the @famiglio scope points to GitHub Packages.
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm test
+
+      # prepack builds the package. npm reads the token from the environment:
+      # the .npmrc holds only its name. GitHub Packages has no trusted
+      # publishing: the GITHUB_TOKEN is short-lived and scoped to this repository
+      # (see .github/zizmor.yml).
+      - name: Publish
+        env:
+          DIST_TAG: ${{ steps.version.outputs.dist-tag }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npmrc="${RUNNER_TEMP}/.npmrc"
+          printf '%s\n' \
+            '@famiglio:registry=https://npm.pkg.github.com' \
+            "//npm.pkg.github.com/:_authToken=\${NODE_AUTH_TOKEN}" > "${npmrc}"
+          npm publish --userconfig "${npmrc}" --registry https://npm.pkg.github.com \
+            --tag "${DIST_TAG}"
