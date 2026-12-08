@@ -1,7 +1,7 @@
 {
   "name": "@famiglio/drpx",
   "version": "2.0.0",
-  "description": "Automated release and publish CLI for single packages and monorepos",
+  "description": "Unified release CLI for single packages and monorepos. Bumps versions, writes changelogs, and publishes to npm and JSR, on its own or through Changesets, semantic-release, release-it, bumpp, Lerna, np, or standard-version.",
   "keywords": [
     "release",
     "publish",
