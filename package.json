@@ -60,6 +60,8 @@
     "lint:types": "tsc -p tsconfig.json && tsc -p tests",
     "prepack": "pnpm run build",
     "prepare": "lefthook install",
+    "release:prepare": "bash scripts/prepare-release.sh",
+    "release:tag": "bash scripts/tag-release.sh",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"
   },
