@@ -18,9 +18,12 @@ Do not report security vulnerabilities in public issues. Follow the [security po
 ```sh
 git clone https://github.com/famiglio/drpx.git
 cd drpx
+pnpm install
 ```
 
-The project has no tooling yet. When it has, the install, fix, check, and test commands are listed in [`AGENTS.md`](AGENTS.md#commands) and here.
+You need Node.js 26 and pnpm 12. Before you commit, run `pnpm lint:fix`, then `pnpm lint:check` and `pnpm test`. The other commands are in [`AGENTS.md`](AGENTS.md#commands).
+
+If your change matters to the people who use the package, add a changeset: a file in `.changeset/` with the release level and a note for them.
 
 ## Follow the rules
 
