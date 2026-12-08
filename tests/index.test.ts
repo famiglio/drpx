@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { name } from '../src/index.js';
+import { SUPPORTED_ENGINES } from '../src/index.js';
 
-describe('name', () => {
-  it('is the name of the package', () => {
-    expect(name).toBe('@famiglio/drpx');
+describe('SUPPORTED_ENGINES', () => {
+  it('includes changeset', () => {
+    expect(SUPPORTED_ENGINES).toContain('changeset');
   });
 });

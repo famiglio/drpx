@@ -39,6 +39,9 @@
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "drpx": "./dist/cli.js"
+  },
   "files": [
     "dist",
     "!dist/*.tsbuildinfo"
@@ -57,6 +60,10 @@
     "prepare": "lefthook install",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "cosmiconfig": "^10.0.1",
+    "jsonc-parser": "^3.3.1"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^2.0.1",
