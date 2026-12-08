@@ -1,3 +1,6 @@
 publicHoistPattern:
   - '*prettier-plugin-*'
   - '@prettier/plugin-*'
+
+allowBuilds:
+  lefthook: true
