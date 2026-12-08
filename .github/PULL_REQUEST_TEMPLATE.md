@@ -22,7 +22,7 @@ Closes #
 
 ## Checklist
 
-- [ ] I followed [CONTRIBUTING.md](https://github.com/famiglio/starter/blob/main/CONTRIBUTING.md).
+- [ ] I followed [CONTRIBUTING.md](https://github.com/famiglio/drpx/blob/main/CONTRIBUTING.md).
 - [ ] I reviewed my own diff.
 - [ ] The title follows Conventional Commits.
 - [ ] The pull request has one focused plan, about 400 changed lines or fewer.

@@ -1,4 +1,4 @@
-# Contributing to starter
+# Contributing to drpx
 
 Thanks for helping. This guide applies to this repository and takes precedence over the [Famiglio organization guide](https://github.com/famiglio/.github/blob/main/CONTRIBUTING.md).
 
@@ -16,8 +16,8 @@ Do not report security vulnerabilities in public issues. Follow the [security po
 ## Set up your environment
 
 ```sh
-git clone https://github.com/famiglio/starter.git
-cd starter
+git clone https://github.com/famiglio/drpx.git
+cd drpx
 ```
 
 The project has no tooling yet. When it has, the install, fix, check, and test commands are listed in [`AGENTS.md`](AGENTS.md#commands) and here.

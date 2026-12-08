@@ -1,6 +1,6 @@
 # Documentation
 
-The documentation of this repository, for the people and the coding agents who work on it: the rules and standards it follows, the services connected to it, and guides for whole tasks.
+The documentation of this repository, for the people and the coding agents who work on it: the rules and standards it follows, and the services connected to it.
 
 ## Rules and standards
 
@@ -16,9 +16,3 @@ The services connected to the repository as GitHub apps, with their configuratio
 
 - [CodeRabbit](./integrations/coderabbit.md): How CodeRabbit reviews pull requests, and how to install and sign in to its CLI.
 - [Renovate](./integrations/renovate.md): How Renovate updates the dependencies, how to open its dashboard, and how to check its configuration with its CLI.
-
-## Guides
-
-Step-by-step instructions for a whole task.
-
-- [Rebuild the starter from scratch](./guides/rebuild-from-scratch.md): The prompts that build this template in a new repository, without cloning it.

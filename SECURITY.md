@@ -12,8 +12,8 @@ We fix security issues on the `main` branch and in the latest release. Older rel
 
 Report it privately in one of these ways:
 
-1. **GitHub private vulnerability reporting (preferred).** Open the [**Security** tab](https://github.com/famiglio/starter/security) of this repository and select **Report a vulnerability**.
-2. **Email.** Write to <info@dcdavidev.me> with the subject `[SECURITY] starter: <short summary>`.
+1. **GitHub private vulnerability reporting (preferred).** Open the [**Security** tab](https://github.com/famiglio/drpx/security) of this repository and select **Report a vulnerability**.
+2. **Email.** Write to <info@dcdavidev.me> with the subject `[SECURITY] drpx: <short summary>`.
 
 Include as much of the following as you can:
 

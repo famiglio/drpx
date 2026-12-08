@@ -1,6 +1,6 @@
-# starter
+# drpx
 
-The starting point for new [Famiglio](https://github.com/famiglio) repositories. It comes with the [rede](https://github.com/famiglio/rede) plugin, which contains the skills, rules, and standards for coding agents and people, and with the baseline files every repository needs.
+Unified release CLI and multi-registry publishing orchestrator for Node.js and TypeScript monorepos. Supports Changesets, semantic-release, bumpp, and custom engines with npm, JSR, and GitHub Packages publishing.
 
 ## What's inside
 
@@ -15,26 +15,6 @@ The starting point for new [Famiglio](https://github.com/famiglio) repositories.
 - [`.github/renovate.json5`](.github/renovate.json5): weekly, grouped dependency updates with Renovate.
 - [`.coderabbit.yaml`](.coderabbit.yaml): CodeRabbit reviews of ready pull requests, against the rules in `docs/rules/`.
 
-<!-- template:start -->
-
-## Use this template
-
-1. On GitHub, select **Use this template** > **Create a new repository**.
-2. Wait for the **Clean Up Template** workflow. On the first push, it replaces the `starter` name and links with the new repository's, takes the description from GitHub, removes this section, and removes the guide that rebuilds `famiglio/starter`. Then delete `.github/workflows/clean-up-template.yml`: GitHub does not let a workflow change workflow files.
-3. Apply the settings that GitHub does not copy from a template - merge options, labels, and the ruleset that protects `main`:
-
-   ```sh
-   scripts/apply-repository-settings.sh
-   ```
-
-   On a private repository, GitHub allows rulesets only on paid plans. On a free plan, the script applies the other settings and skips the ruleset with a warning: make the repository public, or upgrade the plan, and run it again.
-
-4. Check the copyright holder in [`LICENSE`](LICENSE) and the contact in [`SECURITY.md`](SECURITY.md).
-5. Set up the project with the `bootstrap-repository` skill: for example, ask your agent to run `/rede:bootstrap-repository` for an npm package, a pnpm monorepo, or a Python project. It adds the tools, the commands, and the CI checks, and lists them here and in [`AGENTS.md`](AGENTS.md#commands).
-6. Remove the rules that do not apply from [`docs/rules/`](docs/rules/README.md), [`AGENTS.md`](AGENTS.md), and `.github/`, such as `jsr`, `jsdoc`, and `typescript-*` in a Python project.
-
-<!-- template:end -->
-
 ## Prerequisites
 
 - [Git](https://git-scm.com/)
@@ -43,8 +23,8 @@ The starting point for new [Famiglio](https://github.com/famiglio) repositories.
 ## Setup
 
 ```sh
-git clone https://github.com/famiglio/starter.git
-cd starter
+git clone https://github.com/famiglio/drpx.git
+cd drpx
 ```
 
 ## Checks
