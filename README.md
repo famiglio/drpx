@@ -5,7 +5,7 @@
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D26-9333ea.svg?style=flat-square)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-c084fc.svg?style=flat-square)](https://www.typescriptlang.org/)
 
-> **drpx** is an automated release, version bumping, and publishing CLI for single packages and monorepos. Designed with a vibrant purple terminal UI inspired by the [spellbook](https://github.com/famiglio/spellbook) ecosystem.
+> **drpx** is a unified release CLI for single packages and monorepos. It bumps versions, writes changelogs, and publishes to npm and JSR, on its own or through Changesets, semantic-release, release-it, bumpp, Lerna, np, or standard-version. Designed with a vibrant purple terminal UI inspired by the [spellbook](https://github.com/famiglio/spellbook) ecosystem.
 
 ---
 
