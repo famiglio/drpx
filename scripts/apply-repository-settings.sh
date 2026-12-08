@@ -44,8 +44,9 @@ gh api --method PUT "repos/${repo}/environments/npm" --silent --input - << EOF
   }
 }
 EOF
-if ! gh api "repos/${repo}/environments/npm/deployment-branch-policies" \
-  --jq '.branch_policies[] | select(.type == "tag" and .name == "v*") | .id' | grep -q .; then
+tag_policy_id="$(gh api "repos/${repo}/environments/npm/deployment-branch-policies" \
+  --jq '.branch_policies[] | select(.type == "tag" and .name == "v*") | .id')"
+if [[ -z "${tag_policy_id}" ]]; then
   gh api --method POST "repos/${repo}/environments/npm/deployment-branch-policies" --silent \
     -f name='v*' -f type=tag
 fi
