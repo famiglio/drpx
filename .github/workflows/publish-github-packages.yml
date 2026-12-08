@@ -81,5 +81,5 @@ jobs:
           printf '%s\n' \
             '@famiglio:registry=https://npm.pkg.github.com' \
             "//npm.pkg.github.com/:_authToken=\${NODE_AUTH_TOKEN}" > "${npmrc}"
-          npm publish --userconfig "${npmrc}" --registry https://npm.pkg.github.com \
-            --tag "${DIST_TAG}" # zizmor: ignore[use-trusted-publishing]
+          registry=https://npm.pkg.github.com
+          npm publish --userconfig "${npmrc}" --registry "${registry}" --tag "${DIST_TAG}" # zizmor: ignore[use-trusted-publishing]
