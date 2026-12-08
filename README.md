@@ -15,7 +15,7 @@ Unified release CLI and multi-registry publishing orchestrator for Node.js and T
 - `.agents/skills/`: the rede skills, linked from `.claude/skills/` and `.openhands/skills/`, and pinned in `skills-lock.json`.
 - [`CLAUDE.md`](CLAUDE.md): imports `AGENTS.md` for Claude Code.
 - [`.github/`](.github/): the GitHub Copilot instructions, and the issue and pull request templates.
-- [`.github/workflows/`](.github/workflows/): the checks of every pull request - the Conventional Commits title, the code quality, the tests, and the build, and the workflows themselves, with actionlint and zizmor - and the workflow that cleans up a new repository created from the template.
+- [`.github/workflows/`](.github/workflows/): the checks of every pull request - the Conventional Commits title, the code quality, the tests, and the build, and the workflows themselves, with actionlint and zizmor.
 - [`.github/rulesets/`](.github/rulesets/) and [`scripts/apply-repository-settings.sh`](scripts/apply-repository-settings.sh): the ruleset that protects `main` and the other settings that GitHub does not copy from a template.
 - [`.github/renovate.json5`](.github/renovate.json5): weekly, grouped dependency updates with Renovate.
 - [`.coderabbit.yaml`](.coderabbit.yaml): CodeRabbit reviews of ready pull requests, against the rules in `docs/rules/`.
