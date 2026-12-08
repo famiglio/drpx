@@ -599,6 +599,22 @@ The full list is in [`AGENTS.md`](AGENTS.md#commands).
 
 The CI jobs that every pull request must pass are required by the ruleset of `main`. When you add a job, add its `name` to `required_status_checks` in [`.github/rulesets/protect-default-branch.json`](.github/rulesets/protect-default-branch.json), and run `scripts/apply-repository-settings.sh` again. Add only jobs that run on every pull request: a required check that never starts blocks the merge.
 
+### Releases
+
+Every pull request that changes the package for its users adds a changeset in [`.changeset/`](.changeset/). A maintainer releases them:
+
+1. On a branch from `main`, run `GITHUB_TOKEN=$(gh auth token) pnpm exec changeset version`. It bumps the version, writes `CHANGELOG.md`, and deletes the changesets. Open a pull request titled `chore(release): <version>`, and merge it.
+2. Tag the release commit on `main`, and push the tag:
+
+   ```sh
+   git switch main && git pull
+   git tag -a v<version> -m "Release v<version>"
+   git push origin v<version>
+   ```
+
+3. The tag starts [`publish-npm.yml`](.github/workflows/publish-npm.yml). Approve its run in the `npm` environment on GitHub. It checks that the tag matches the version, runs the tests, builds the package, and stages it on npm with provenance. A prerelease, such as `2.1.0-beta.1`, gets the `next` dist-tag.
+4. Approve the staged version on npmjs.com, or with `npm stage approve <stage-id>`. The npm trusted publisher of this repository can only stage: nothing is public before this step.
+
 ---
 
 ## License

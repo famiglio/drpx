@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Apply the GitHub settings that a template does not copy: merge options,
-# labels, and the ruleset that protects the default branch.
+# labels, the npm environment, and the ruleset that protects the default branch.
 # Needs the GitHub CLI, signed in with admin access to the repository.
 set -euo pipefail
 
@@ -29,6 +29,26 @@ gh label create dependencies --force \
   --color 0366d6 --description 'Updates a dependency'
 gh label create blocked --force \
   --color b60205 --description 'Waits for a decision or another change'
+
+# The npm trusted publisher of the package names this environment. Only v*
+# tags deploy to it, and the person who runs this script approves each run.
+printf 'Creating the npm environment\n'
+reviewer_id="$(gh api user --jq .id)"
+gh api --method PUT "repos/${repo}/environments/npm" --silent --input - << EOF
+{
+  "prevent_self_review": false,
+  "reviewers": [{ "type": "User", "id": ${reviewer_id} }],
+  "deployment_branch_policy": {
+    "protected_branches": false,
+    "custom_branch_policies": true
+  }
+}
+EOF
+if ! gh api "repos/${repo}/environments/npm/deployment-branch-policies" \
+  --jq '.branch_policies[] | select(.type == "tag" and .name == "v*") | .id' | grep -q .; then
+  gh api --method POST "repos/${repo}/environments/npm/deployment-branch-policies" --silent \
+    -f name='v*' -f type=tag
+fi
 
 # GitHub answers 403 to the ruleset API on a private repository of a free
 # plan. Warn, and keep the other settings, instead of stopping halfway.

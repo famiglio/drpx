@@ -1,0 +1,76 @@
+name: Publish npm
+
+# Stages the release of a v* tag on npm with trusted publishing. The npm trusted
+# publisher of @famiglio/drpx names this file and the npm environment, and it
+# may only stage: a maintainer approves the staged version on npmjs.com.
+
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # Git hooks are not needed in CI.
+  LEFTHOOK: 0
+
+jobs:
+  stage:
+    name: Stage the release on npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@famiglio/drpx
+    permissions:
+      contents: read
+      # Trusted publishing and the provenance attestation.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The pnpm version comes from packageManager in package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+          # A release never restores a cache that another run could have poisoned.
+          package-manager-cache: false
+
+      - name: Check that the tag matches the version
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [[ "${TAG}" != "v${version}" ]]; then
+            printf 'The tag %s does not match the version %s in package.json.\n' "${TAG}" "${version}" >&2
+            exit 1
+          fi
+          # A prerelease, such as 2.1.0-beta.1, goes to next, never to latest.
+          if [[ "${version}" == *-* ]]; then
+            echo 'dist-tag=next' >> "${GITHUB_OUTPUT}"
+          else
+            echo 'dist-tag=latest' >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm test
+
+      # prepack builds the package. A tag is not a branch, so skip the branch check.
+      - name: Stage the release
+        env:
+          DIST_TAG: ${{ steps.version.outputs.dist-tag }}
+        run: pnpm stage publish --provenance --access public --tag "${DIST_TAG}" --no-git-checks
